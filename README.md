@@ -28,7 +28,8 @@
 │   └── about-me.mp4        # 联系我视频
 └── posts/                  # 文章页
     ├── ep1.html
-    └── ep2.html
+    ├── ep2.html
+    └── ep3.html
 ```
 
 ## 本地预览

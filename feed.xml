@@ -5,8 +5,18 @@
     <link>https://lgyhappy.github.io/lgy/</link>
     <description>关于折腾、技术与日常的认真记录。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0800</lastBuildDate>
     <atom:link href="https://lgyhappy.github.io/lgy/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>澎湃OS 4 用了两周，最大的感受是：终于没什么可聊的了</title>
+      <link>https://lgyhappy.github.io/lgy/posts/ep3.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/ep3.html</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0800</pubDate>
+      <category>数码</category>
+      <category>评测</category>
+      <description>澎湃OS 4 推送之后，数码圈突然少了些「聊资」。不是没人用，而是能吐槽的地方变少了。</description>
+    </item>
 
     <item>
       <title>网站又改版了：没关系，从头再来</title>

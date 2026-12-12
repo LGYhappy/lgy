@@ -74,7 +74,7 @@
         </p>
         <div class="hero-meta">
           <span>2026 年 · 冬</span>
-          <span>2 篇文章</span>
+          <span>3 篇文章</span>
           <span>由 HTML / CSS / JS 手写</span>
         </div>
       </div>
@@ -85,7 +85,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>最新文章</h2>
-          <span class="count" id="post-count">2 篇文章</span>
+          <span class="count" id="post-count">3 篇文章</span>
         </div>
 
         <div class="toolbar">
@@ -98,6 +98,7 @@
           </div>
           <div class="chips" role="group" aria-label="按标签筛选">
             <button class="chip is-active" type="button" data-tag="全部">全部</button>
+            <button class="chip" type="button" data-tag="数码">数码</button>
             <button class="chip" type="button" data-tag="随笔">随笔</button>
             <button class="chip" type="button" data-tag="建站">建站</button>
             <button class="chip" type="button" data-tag="技术">技术</button>
@@ -106,6 +107,28 @@
         </div>
 
         <ul class="post-list" id="post-list">
+          <li class="post-item" data-tags="数码,评测" data-search="澎湃os 4 两周 稳定 bug 卡顿 掉帧 rust flutter 数码 评测">
+            <a class="post-link" href="posts/ep3.html">
+              <time class="post-date" datetime="2026-12-12">2026.12.12</time>
+              <div class="post-body">
+                <h3>澎湃OS 4 用了两周，最大的感受是：终于没什么可聊的了</h3>
+                <p class="post-excerpt">
+                  澎湃OS 4 推送之后，数码圈突然少了些「聊资」。不是没人用，
+                  而是能吐槽的地方变少了。
+                </p>
+                <div class="post-tags">
+                  <span class="tag">数码</span>
+                  <span class="tag">评测</span>
+                </div>
+              </div>
+              <span class="post-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
           <li class="post-item" data-tags="随笔,建站" data-search="网站又改版了 没关系 从头再来 界面 高级 随笔 建站">
             <a class="post-link" href="posts/ep1.html">
               <time class="post-date" datetime="2026-12-12">2026.12.12</time>
