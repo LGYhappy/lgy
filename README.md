@@ -9,7 +9,7 @@
 - 关于页
 - 404 页
 - RSS 订阅：`feed.xml`
-- 彩蛋：顶部「联系我（彩蛋）」指向 `assets/about-me.mp4`
+- 顶部「联系我」指向 `assets/about-me.mp4`
 
 其他细节：明暗主题切换（记忆偏好、跟随系统）、响应式布局、无障碍焦点样式、`prefers-reduced-motion` 支持。
 
@@ -25,7 +25,7 @@
 │   ├── css/style.css       # 全部样式
 │   ├── js/main.js          # 主题 / 菜单 / 搜索 / 进度条
 │   ├── favicon.svg
-│   └── about-me.mp4        # 彩蛋视频
+│   └── about-me.mp4        # 联系我视频
 └── posts/                  # 文章页
     ├── ep1.html
     └── ep2.html
