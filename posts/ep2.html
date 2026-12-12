@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>写作是思考的慢动作 · LGY923</title>
-  <meta name="description" content="很多想法在脑子里显得完整，落到纸上却散了。写作的意义，也许就是把模糊的东西逼到清晰的地方。">
+  <title>折腾词典笔：32 位 SoC 和 3.x 内核有多难 · LGY923</title>
+  <meta name="description" content="本来以为刷个固件就能搞定，结果被 32 位架构、老内核和缺失的工具链按在地上摩擦。">
   <meta name="theme-color" content="#faf7f1">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="写作是思考的慢动作">
-  <meta property="og:description" content="关于写作与思考的一点随笔。">
+  <meta property="og:title" content="折腾词典笔：32 位 SoC 和 3.x 内核有多难">
+  <meta property="og:description" content="32 位架构、老内核和缺失的工具链，让折腾词典笔比想象中难得多。">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="LGY923 · RSS" href="../feed.xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -37,7 +37,8 @@
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="../index.html">首页</a>
         <a href="../about.html">关于</a>
-        <a href="../feed.xml">RSS</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">B站主页</a>
+        <a href="../assets/about-me.mp4" target="_blank" rel="noopener" title="彩蛋视频">联系我（彩蛋）</a>
         <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
 
@@ -67,87 +68,73 @@
           </svg>
           返回文章列表
         </a>
-        <h1>写作是思考的慢动作</h1>
+        <h1>折腾词典笔：32 位 SoC 和 3.x 内核有多难</h1>
         <div class="post-meta">
-          <time datetime="2026-11-25">2026 年 11 月 25 日</time>
+          <time datetime="2026-12-11">2026 年 12 月 11 日</time>
           <span class="dot" aria-hidden="true"></span>
-          <span>随笔 / 写作</span>
+          <span>技术 / 折腾</span>
           <span class="dot" aria-hidden="true"></span>
-          <span>约 3 分钟</span>
+          <span>约 4 分钟</span>
         </div>
       </header>
 
       <div class="prose">
         <p>
-          有些想法在脑子里转的时候，显得特别完整。前后因果清清楚楚，
-          甚至连举什么例子都想好了。可一旦坐下来准备写，它们就散了，
-          像一群被惊动的鸟。
-        </p>
-        <p>
-          我以前觉得这是写作能力的问题：表达不够好，词不达意。
-          后来才慢慢意识到，更可能的原因是，那些想法本来就没有那么完整。
-          脑子里闪过的只是一些结论，而写作要求你把通往结论的路也铺出来。
-          路一铺，就发现有些地方根本没接上。
+          最近翻出一支闲置的词典笔，想着它有小屏幕、有电池、体积还小，
+          拿来改造成一个随身的小设备应该挺有意思。理想很丰满，
+          真正动手之后才发现，这东西比想象中难折腾得多。
         </p>
 
-        <h2>写下来，才知道自己没想明白</h2>
+        <h2>麻烦一：固件基本都得靠 AI 编译</h2>
         <p>
-          阅读是快的，写作是慢的。读一段话，眼睛扫过去，大脑会自动补全逻辑的缺口；
-          写一段话，每个字都要自己选，每个转折都要自己交代。
-          这个「慢」，恰恰是它的价值。
+          官方没有提供完整的开发文档和构建脚本，网上的资料也零散得很。
+          很多固件源码虽然能下载，但编译环境怎么搭、依赖怎么装，几乎没人写清楚。
         </p>
         <p>
-          每次卡住的地方，往往就是理解最薄弱的地方。那种「我大概懂」的感觉，
-          在落笔的瞬间会诚实地暴露出来。所以写作不只是表达，
-          它更像一次对内的审问：
-          <strong>你真的知道自己在说什么吗？</strong>
+          我的做法是：把报错原封不动地贴给 AI，让它告诉我缺了什么、下一步该改哪里，
+          然后再试。一个错误接一个错误地过，像开盲盒。能编出来，
+          但过程实在谈不上优雅。
         </p>
 
-        <blockquote>
-          <p>如果不能简单地讲清楚，可能不是表达能力不够，而是还没真正想清楚。</p>
-        </blockquote>
-
-        <h2>不必等到想好再写</h2>
+        <h2>麻烦二：32 位 SoC</h2>
         <p>
-          过去的我总想等一个「完整的思想」再动笔，结果往往是一个字也没写。
-          后来改变了顺序：先写，边写边想。把零散的句子扔在纸上，
-          再回头找它们之间的关系。很多时候，文章的结构不是提前设计好的，
-          而是在修改的过程中长出来的。
+          这支笔用的是 32 位 SoC。现在的开发工具链和预编译包大多默认 64 位，
+          想找一套能用的 32 位依赖，经常要翻很久以前的仓库。
         </p>
         <p>
-          第一稿可以很糟。它的任务不是好看，而是把脑子里的东西倒出来，
-          让它们变成看得见、摸得着的对象。只有先看见，才谈得上整理。
+          更现实的问题是内存。32 位寻址能用的空间有限，稍微跑重一点的服务就捉襟见肘。
+          很多在电脑上理所当然的事情，到了这里都得重新掂量。
         </p>
 
-        <h2>写给别人，也是写给自己</h2>
+        <h2>麻烦三：3.x 内核</h2>
         <p>
-          有人说，日记是写给自己看的，博客是写给别人看的。我倒觉得，
-          好的写作两者兼有：你得让陌生人也读得懂，这是对表达的训练；
-          但同时，每一句话也都在替未来的自己留档。
+          内核还停留在 3.x 时代。这个版本放在今天已经算「上古」了：
+          很多新特性用不了，驱动和内核模块也要匹配旧 API，
+          交叉编译时经常因为一个结构体变化卡半天。
         </p>
         <p>
-          过一段时间再翻旧文章，常常会惊讶：原来那时候是这么想的。
-          观点的变化、语气的变化，都留在字里行间。这种记录，比照片更接近一个人的内部。
+          社区里关于这类老设备的资料本来就少，遇到问题时搜索引擎能帮的忙有限，
+          更多时候只能靠读源码和一点点试。
         </p>
 
-        <h2>那就继续写</h2>
+        <h2>那为什么还要折腾</h2>
         <p>
-          这个博客没有宏大的目标，也不指望有多少读者。它更像一个练习场：
-          把模糊的感受写成清楚的句子，把散乱的念头整理成能被别人理解的文章。
-          写得多了，思考大概也会跟着清楚一点。
+          因为它便宜、小巧，屏幕和电池都是现成的；也因为把一件原本封闭的小设备
+          改造成自己想要的样子，本身就很有成就感。
         </p>
         <p>
-          如果你也常有「想说点什么，又不知道从哪说起」的时候，
-          不妨先写下第一句。剩下的，交给时间。
+          目前进度还停在「能编译、能启动，但离好用还差很远」的阶段。
+          写这篇记录，主要是怕自己过几天就忘了踩过哪些坑。
+          如果有同样在折腾词典笔的朋友，欢迎一起交流。
         </p>
       </div>
 
       <div class="post-end" aria-hidden="true"><span></span><span></span><span></span></div>
 
       <nav class="post-nav" aria-label="文章导航">
-        <a class="post-nav-link" href="terminal-habits.html">
+        <a class="post-nav-link" href="ep1.html">
           <span>← 上一篇</span>
-          <strong>几个每天都会用到的命令行习惯</strong>
+          <strong>网站又改版了：没关系，从头再来</strong>
         </a>
         <a class="post-nav-link next" href="../index.html">
           <span>回到首页 →</span>
@@ -162,7 +149,7 @@
       <span>© <span data-year>2026</span> LGY923 · 慢慢写，慢慢改</span>
       <div class="footer-links">
         <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://space.bilibili.com/318969844" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">Bilibili</a>
         <a href="../feed.xml">RSS</a>
       </div>
     </div>

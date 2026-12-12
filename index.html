@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LGY923 · 记录思考的地方</title>
-  <meta name="description" content="LGY923 的个人博客：关于技术、写作与日常的认真记录。">
+  <meta name="description" content="LGY923 的个人博客：关于折腾、技术与日常的认真记录。">
   <meta name="theme-color" content="#faf7f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LGY923 · 记录思考的地方">
-  <meta property="og:description" content="关于技术、写作与日常的认真记录。">
+  <meta property="og:description" content="关于折腾、技术与日常的认真记录。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="LGY923 · RSS" href="feed.xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -36,7 +36,8 @@
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="./" aria-current="page">首页</a>
         <a href="about.html">关于</a>
-        <a href="feed.xml">RSS</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">B站主页</a>
+        <a href="assets/about-me.mp4" target="_blank" rel="noopener" title="彩蛋视频">联系我（彩蛋）</a>
         <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
 
@@ -73,7 +74,7 @@
         </p>
         <div class="hero-meta">
           <span>2026 年 · 冬</span>
-          <span>4 篇文章</span>
+          <span>2 篇文章</span>
           <span>由 HTML / CSS / JS 手写</span>
         </div>
       </div>
@@ -84,7 +85,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>最新文章</h2>
-          <span class="count" id="post-count">4 篇文章</span>
+          <span class="count" id="post-count">2 篇文章</span>
         </div>
 
         <div class="toolbar">
@@ -97,23 +98,22 @@
           </div>
           <div class="chips" role="group" aria-label="按标签筛选">
             <button class="chip is-active" type="button" data-tag="全部">全部</button>
-            <button class="chip" type="button" data-tag="技术">技术</button>
-            <button class="chip" type="button" data-tag="建站">建站</button>
             <button class="chip" type="button" data-tag="随笔">随笔</button>
-            <button class="chip" type="button" data-tag="写作">写作</button>
-            <button class="chip" type="button" data-tag="效率">效率</button>
+            <button class="chip" type="button" data-tag="建站">建站</button>
+            <button class="chip" type="button" data-tag="技术">技术</button>
+            <button class="chip" type="button" data-tag="折腾">折腾</button>
           </div>
         </div>
 
         <ul class="post-list" id="post-list">
-          <li class="post-item" data-tags="随笔,建站" data-search="网页又改版了 把博客搬回自己的角落 静态页面 重新设计 随笔 建站">
-            <a class="post-link" href="posts/rebuild.html">
+          <li class="post-item" data-tags="随笔,建站" data-search="网站又改版了 没关系 从头再来 界面 高级 随笔 建站">
+            <a class="post-link" href="posts/ep1.html">
               <time class="post-date" datetime="2026-12-12">2026.12.12</time>
               <div class="post-body">
-                <h3>网页又改版了：把博客搬回自己的角落</h3>
+                <h3>网站又改版了：没关系，从头再来</h3>
                 <p class="post-excerpt">
-                  删掉了旧页面，重新手写了这一版。没有框架、没有构建工具，
-                  只有几个 HTML 文件和一点固执的审美。说说为什么这样做。
+                  又一次推倒重来。改版这件事好像没有终点，但至少这一次，
+                  界面看起来还挺高级。
                 </p>
                 <div class="post-tags">
                   <span class="tag">随笔</span>
@@ -128,62 +128,18 @@
             </a>
           </li>
 
-          <li class="post-item" data-tags="技术,建站" data-search="用三个文件搭一个博客 静态站点 html css javascript github pages 技术 建站">
-            <a class="post-link" href="posts/static-blog.html">
-              <time class="post-date" datetime="2026-12-09">2026.12.09</time>
+          <li class="post-item" data-tags="技术,折腾" data-search="折腾词典笔 32 位 soc 3.x 内核 固件 ai 编译 技术 折腾">
+            <a class="post-link" href="posts/ep2.html">
+              <time class="post-date" datetime="2026-12-11">2026.12.11</time>
               <div class="post-body">
-                <h3>用三个文件搭一个博客</h3>
+                <h3>折腾词典笔：32 位 SoC 和 3.x 内核有多难</h3>
                 <p class="post-excerpt">
-                  一个 index.html、一个 style.css、一个 main.js，加上一个放文章的文件夹，
-                  就是全部。聊聊这套极简结构是怎么组织起来的，以及如何添加新文章。
+                  本来以为刷个固件就能搞定，结果被 32 位架构、老内核和缺失的工具链
+                  按在地上摩擦。
                 </p>
                 <div class="post-tags">
                   <span class="tag">技术</span>
-                  <span class="tag">建站</span>
-                </div>
-              </div>
-              <span class="post-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="post-item" data-tags="技术,效率" data-search="几个每天都会用到的命令行习惯 git ripgrep 终端 效率 技术">
-            <a class="post-link" href="posts/terminal-habits.html">
-              <time class="post-date" datetime="2026-12-03">2026.12.03</time>
-              <div class="post-body">
-                <h3>几个每天都会用到的命令行习惯</h3>
-                <p class="post-excerpt">
-                  不是炫技，也不是工具清单。只是几个用了很多年、已经变成肌肉记忆的小习惯，
-                  它们让每天的工作顺了一点点。
-                </p>
-                <div class="post-tags">
-                  <span class="tag">技术</span>
-                  <span class="tag">效率</span>
-                </div>
-              </div>
-              <span class="post-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="post-item" data-tags="随笔,写作" data-search="写作是思考的慢动作 表达 思考 随笔 写作">
-            <a class="post-link" href="posts/writing.html">
-              <time class="post-date" datetime="2026-11-25">2026.11.25</time>
-              <div class="post-body">
-                <h3>写作是思考的慢动作</h3>
-                <p class="post-excerpt">
-                  很多想法在脑子里转的时候显得很完整，一旦落到纸上就散了。
-                  也许写作的意义，正是把那些模糊的东西逼到清晰的地方。
-                </p>
-                <div class="post-tags">
-                  <span class="tag">随笔</span>
-                  <span class="tag">写作</span>
+                  <span class="tag">折腾</span>
                 </div>
               </div>
               <span class="post-arrow" aria-hidden="true">
@@ -205,7 +161,7 @@
       <span>© <span data-year>2026</span> LGY923 · 慢慢写，慢慢改</span>
       <div class="footer-links">
         <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://space.bilibili.com/318969844" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">Bilibili</a>
         <a href="feed.xml">RSS</a>
       </div>
     </div>

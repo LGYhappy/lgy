@@ -9,6 +9,7 @@
 - 关于页
 - 404 页
 - RSS 订阅：`feed.xml`
+- 彩蛋：顶部「联系我（彩蛋）」指向 `assets/about-me.mp4`
 
 其他细节：明暗主题切换（记忆偏好、跟随系统）、响应式布局、无障碍焦点样式、`prefers-reduced-motion` 支持。
 
@@ -23,12 +24,11 @@
 ├── assets/
 │   ├── css/style.css       # 全部样式
 │   ├── js/main.js          # 主题 / 菜单 / 搜索 / 进度条
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── about-me.mp4        # 彩蛋视频
 └── posts/                  # 文章页
-    ├── rebuild.html
-    ├── static-blog.html
-    ├── terminal-habits.html
-    └── writing.html
+    ├── ep1.html
+    └── ep2.html
 ```
 
 ## 本地预览
@@ -47,7 +47,7 @@ npx serve .
 
 ## 新增一篇文章
 
-1. 复制 `posts/writing.html`，重命名为新的文件名，例如 `posts/hello-2027.html`。
+1. 复制 `posts/ep1.html`，重命名为新的文件名，例如 `posts/hello-2027.html`。
 2. 修改 `<title>`、`<h1>`、`.post-meta` 中的日期与标签，以及 `.prose` 里的正文。
 3. 更新 `.post-nav` 中的上一篇 / 下一篇链接（可选）。
 4. 在 `index.html` 的 `<ul id="post-list">` 中复制一个 `li.post-item`，更新：
@@ -58,7 +58,7 @@ npx serve .
 
 ## 发布到 GitHub Pages
 
-仓库已推送到 `main` 分支。在 GitHub 仓库的 **Settings → Pages** 中：
+在 GitHub 仓库的 **Settings → Pages** 中：
 
 - Source 选择 **Deploy from a branch**
 - Branch 选择 **main**，目录选择 **/ (root)**
@@ -70,5 +70,5 @@ npx serve .
 
 ## 说明
 
-- 仓库中原有的旧页面（EP1、EP2 等）已被移除，旧版本仍可在 Git 历史中找回。
 - 站点没有任何第三方依赖，也不包含统计或追踪脚本。
+- 页面与脚本由 AI 协助完成，内容持续更新。
