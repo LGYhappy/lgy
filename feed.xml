@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LGY923 · 记录思考的地方</title>
+    <link>https://lgyhappy.github.io/lgy/</link>
+    <description>关于技术、写作与日常的认真记录。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 12 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://lgyhappy.github.io/lgy/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>网页又改版了：把博客搬回自己的角落</title>
+      <link>https://lgyhappy.github.io/lgy/posts/rebuild.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/rebuild.html</guid>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate>
+      <category>随笔</category>
+      <category>建站</category>
+      <description>删掉旧页面，重新手写这一版博客。为什么不做成框架应用，而是回到最朴素的静态页面。</description>
+    </item>
+
+    <item>
+      <title>用三个文件搭一个博客</title>
+      <link>https://lgyhappy.github.io/lgy/posts/static-blog.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/static-blog.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:00:00 +0800</pubDate>
+      <category>技术</category>
+      <category>建站</category>
+      <description>一个 index.html、一个 style.css、一个 main.js，就是博客的全部。聊聊这套极简静态博客的组织方式。</description>
+    </item>
+
+    <item>
+      <title>几个每天都会用到的命令行习惯</title>
+      <link>https://lgyhappy.github.io/lgy/posts/terminal-habits.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/terminal-habits.html</guid>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0800</pubDate>
+      <category>技术</category>
+      <category>效率</category>
+      <description>不是工具清单，而是几个用了很多年、已经变成肌肉记忆的命令行小习惯。</description>
+    </item>
+
+    <item>
+      <title>写作是思考的慢动作</title>
+      <link>https://lgyhappy.github.io/lgy/posts/writing.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/writing.html</guid>
+      <pubDate>Wed, 25 Nov 2026 10:00:00 +0800</pubDate>
+      <category>随笔</category>
+      <category>写作</category>
+      <description>很多想法在脑子里显得完整，落到纸上却散了。写作的意义，也许就是把模糊的东西逼到清晰的地方。</description>
+    </item>
+  </channel>
+</rss>

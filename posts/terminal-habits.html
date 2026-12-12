@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>几个每天都会用到的命令行习惯 · LGY923</title>
+  <meta name="description" content="不是工具清单，而是几个用了很多年、已经变成肌肉记忆的命令行小习惯。">
+  <meta name="theme-color" content="#faf7f1">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="几个每天都会用到的命令行习惯">
+  <meta property="og:description" content="几个让日常开发顺一点点的小习惯。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="LGY923 · RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lgy923-theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">L</span>
+        <span>LGY923</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../about.html">关于</a>
+        <a href="../feed.xml">RSS</a>
+        <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+      <header class="post-header">
+        <a class="back-link" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          返回文章列表
+        </a>
+        <h1>几个每天都会用到的命令行习惯</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>技术 / 效率</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>约 5 分钟</span>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>
+          网上有很多「必装工具」和「效率神器」的清单，但真正留在肌肉记忆里的，
+          往往只有几个特别小的动作。它们不酷，也谈不上技术含量，
+          只是每次用到时都会让人轻松一点。
+        </p>
+
+        <h2>1. 用 switch，而不是 checkout</h2>
+        <p>
+          切换分支是每天做得最多的事之一。<code>git checkout</code> 什么都能干，
+          所以也容易干错。新一点的 Git 把职责拆开了：
+        </p>
+        <pre><code># 新建并切换分支
+git switch -c feature/login
+
+# 切回主分支
+git switch main</code></pre>
+        <p>
+          语义清晰，误操作也少。如果还在用旧版本，值得升级一下。
+        </p>
+
+        <h2>2. 看一眼「好看的历史」</h2>
+        <p>
+          排查问题时，第一件事往往是看最近发生了什么。这一串参数我几乎背下来了：
+        </p>
+        <pre><code>git log --oneline --graph --decorate --all</code></pre>
+        <p>
+          <code>--oneline</code> 压缩成一行，<code>--graph</code> 画出分支走向，
+          <code>--decorate</code> 标出分支和标签。信息量刚刚好，不会一屏看不完。
+          （<code>--all</code> 可以一起看所有分支，查「这个提交到底在哪」特别好用。）
+        </p>
+
+        <h2>3. 搜索用 rg，而不是 grep</h2>
+        <p>
+          在代码库里找一个函数名，<code>grep -r</code> 能用，但输出又慢又吵。
+          <code>rg</code>（ripgrep）默认会跳过 <code>.gitignore</code> 里的文件，
+          只打印匹配行，还带行号和颜色：
+        </p>
+        <pre><code>rg "createUser" src/
+
+# 只搜某类文件
+rg -t js "fetch\(" .
+
+# 列出匹配的文件名
+rg -l "TODO"</code></pre>
+        <p>
+          速度上的差别在大仓库里尤其明显，用久了就回不去了。
+        </p>
+
+        <h2>4. cd - 回到上一个目录</h2>
+        <p>
+          在两个目录之间来回跳，是很常见的动作。比起一次次敲长路径，
+          只需要：
+        </p>
+        <pre><code>cd /path/to/project
+cd /tmp
+cd -        # 回到 /path/to/project
+cd -        # 又回到 /tmp</code></pre>
+        <p>
+          配合 Tab 补全和方向键上翻历史，大部分路径其实都不用完整敲出来。
+          这两件事听起来像废话，但确实是终端里最省时间的操作。
+        </p>
+
+        <h2>5. 提交前先看 diff</h2>
+        <p>
+          这个习惯帮我避免过很多次「把调试代码一起提交」的尴尬：
+        </p>
+        <pre><code>git status
+git diff
+git diff --staged</code></pre>
+        <p>
+          <code>status</code> 看有哪些文件变了，<code>diff</code> 看具体改了什么，
+          <code>--staged</code> 看已经暂存的部分。多花十秒钟，
+          往往能发现一个多余的 <code>console.log</code> 或者误删的空行。
+        </p>
+
+        <h2>6. 给常用命令起个短名字</h2>
+        <p>
+          重复敲同样一长串命令，是没必要的时间损耗。在
+          <code>~/.bashrc</code> 或 <code>~/.zshrc</code> 里加几行别名就够了：
+        </p>
+        <pre><code>alias gs="git status"
+alias gl="git log --oneline --graph --decorate"
+alias ..="cd .."
+alias ll="ls -lah"</code></pre>
+        <p>
+          别一次加太多，只把真正高频的几条收进去。否则过一阵子，
+          连自己都忘了某个缩写是什么意思。
+        </p>
+
+        <h2>写在最后</h2>
+        <p>
+          工具和习惯的价值，不在于让别人觉得你专业，而在于让自己少被打断。
+          当切分支、找文件、看历史这些动作不再需要思考，
+          注意力就能留给真正重要的问题。
+        </p>
+        <p>
+          如果你也有那种「用了就回不去」的小习惯，欢迎分享给我。
+        </p>
+      </div>
+
+      <div class="post-end" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <nav class="post-nav" aria-label="文章导航">
+        <a class="post-nav-link" href="static-blog.html">
+          <span>← 上一篇</span>
+          <strong>用三个文件搭一个博客</strong>
+        </a>
+        <a class="post-nav-link next" href="writing.html">
+          <span>下一篇 →</span>
+          <strong>写作是思考的慢动作</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> LGY923 · 慢慢写，慢慢改</span>
+      <div class="footer-links">
+        <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://space.bilibili.com/318969844" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
