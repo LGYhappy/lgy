@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>折腾国行三星 S8：编译 LineageOS 17.1 并集成 SukiSU-Nova 内核 · LGY923</title>
+  <meta name="description" content="从源码编译 LineageOS 17.1，再用三星开源内核源码集成 SukiSU-Nova v3.0.0。源码和成品都已经放到了 GitHub。">
+  <meta name="theme-color" content="#faf7f1">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="折腾国行三星 S8：编译 LineageOS 17.1 并集成 SukiSU-Nova 内核">
+  <meta property="og:description" content="从源码编译 LineageOS 17.1，再用三星开源内核源码集成 SukiSU-Nova v3.0.0，源码和成品都已经放到了 GitHub。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="LGY923 · RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lgy923-theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">L</span>
+        <span>LGY923</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../about.html">关于</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">B站主页</a>
+        <a href="../assets/about-me.mp4" target="_blank" rel="noopener" title="联系我">联系我</a>
+        <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+      <header class="post-header">
+        <a class="back-link" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          返回文章列表
+        </a>
+        <h1>折腾国行三星 S8：编译 LineageOS 17.1 并集成 SukiSU-Nova 内核</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-31">2026 年 12 月 31 日</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>技术 / 折腾</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>约 6 分钟</span>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>
+          手头这台国行三星 Galaxy S8（SM-G9500，代号 dreamqlte / dreamqltechn，骁龙 835）折腾了一圈之后，
+          跑上了 LineageOS 17.1。这次干脆把两件事都做了：从源码编译 LineageOS 17.1，
+          再用三星公开的内核源码编一个带 SukiSU-Nova 的 boot 镜像。源码和成品都已经放到了 GitHub 上。
+        </p>
+
+        <h2>LineageOS 17.1：从源码到能开机</h2>
+        <p>
+          系统源码用的是 LineageOS 官方的 <code>lineage-17.1</code>（Android 10）分支，设备树和内核来自
+          Samsung-S8-MSM8998-Dev 的 dreamqltechn 仓库，vendor 则是从系统镜像里提取后生成的。
+          编译在 WSL2 的 Ubuntu 20.04 里完成，<code>lunch lineage_dreamqlte-userdebug</code> 之后
+          <code>m bacon -j4</code>，整棵源码树差不多 145GB。
+        </p>
+        <p>
+          第一次编出来的包卡在第一屏。原因很隐蔽：设备树里一堆 <code>Android.mk</code> 被改成了
+          <code>.disabled</code>，顶层 <code>Android.mk</code> 的设备过滤条件又只认 dreamqltechn，
+          结果 <code>fstab.qcom</code>、<code>init.qcom.rc</code>、蓝牙和 GNSS 的一堆文件根本没被打进镜像。
+          缺了 <code>/vendor/etc/fstab.qcom</code>，系统连第一屏都过不去。
+        </p>
+        <p>
+          后面的问题是一点点啃下来的：
+        </p>
+        <ul>
+          <li>fstab 里有两个本机不存在的挂载项，<code>mount_all</code> 失败后 zygote 不启动；</li>
+          <li>sensors HAL 缺 <code>hals.conf</code>，system_server 被 watchdog 反复杀掉；</li>
+          <li>livedisplay 里一个 <code>LOG(FATAL)</code> 会拖死 system_server 的 display 线程；</li>
+          <li>蓝牙 HAL 和对应的包没有加进 <code>device.mk</code> 和 BoardConfig。</li>
+        </ul>
+        <p>
+          都补上之后，v3 版终于能正常开机进系统，蓝牙也正常了，包名是
+          <code>lineage-17.1-20261214-UNOFFICIAL-dreamqlte.zip</code>。不过它还谈不上完美：
+          Wi-Fi 不可用，基带也没起来——wpa_supplicant 那一组包被 <code>device.mk</code> 里一行注释截断了，
+          modem 固件则因为挂载目录缺失找不到 <code>modem.mdt</code>。这两项的修复代码
+          在当天晚些时候的本地构建里已经加上，但没有包含在发布的这个包里。
+        </p>
+
+        <h2>内核：三星 4.4.153 加 SukiSU-Nova v3.0.0</h2>
+        <p>
+          root 方案选的是 SukiSU-Nova（KernelSU 分支）v3.0.0，上游 <code>builtin-new</code> 分支、
+          提交 <code>5a3ec4145059</code>，以源码方式集成进内核。内核本体是三星开源发布的
+          SM-G9500 国行 Android 9 内核源码（对应固件 G9500ZCS6DUD1，Linux 4.4.153）。
+        </p>
+        <p>
+          仓库一共 5 个提交：三星原始源码、补回源码包里缺失的 netfilter 文件并让
+          <code>gcc-wrapper.py</code> 不再把警告当错误、集成 SukiSU-Nova、3 处 Linux 4.4 / GCC 4.9
+          兼容性修复，最后是 README 和构建、打包脚本。defconfig 里打开的是
+          <code>CONFIG_KSU=y</code>、<code>CONFIG_KSU_TAMPER_SYSCALL_TABLE=y</code> 和
+          <code>CONFIG_KSU_LSM_SECURITY_HOOKS=y</code>，也就是 syscall 表劫持方式。
+        </p>
+        <p>
+          打包这一步没有动 LineageOS 的 boot 头：以 LineageOS 17.1 的 <code>boot.img</code> 为底包，
+          只把内核换成编译出来的 <code>Image.gz-dtb</code>，得到 <code>boot_sukisu.img</code>
+          （17,965,056 字节，SHA-256 <code>8523dd1c…c5b37</code>）。仓库里的
+          <code>scripts/pack_boot.py</code> 可以逐字节复现这个镜像。
+        </p>
+        <p>
+          需要提醒的是，这个 boot 镜像的 ramdisk、boot 头和 cmdline 都是 LineageOS 17.1（Android 10）的，
+          只能配 LineageOS 系统用，不能直接拿去启动三星原厂 Android 9。想回到原厂系统又想保留这个内核，
+          得换成用原厂 <code>boot.img</code> 当底包重新打包——这件事还没有实测。
+        </p>
+
+        <h2>源码与下载</h2>
+        <ul>
+          <li>内核源码仓库：<a href="https://github.com/LGYhappy/G9500-SukiSU-Nova-kernel" target="_blank" rel="noopener noreferrer">LGYhappy/G9500-SukiSU-Nova-kernel</a></li>
+          <li>内核 Release（<code>boot_sukisu.img</code>）：<a href="https://github.com/LGYhappy/G9500-SukiSU-Nova-kernel/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">v1.0</a></li>
+          <li>LineageOS 17.1 仓库（构建信息与改动记录）：<a href="https://github.com/LGYhappy/G9500-LineageOS-17.1" target="_blank" rel="noopener noreferrer">LGYhappy/G9500-LineageOS-17.1</a></li>
+          <li>LineageOS 17.1 Release（ROM zip）：<a href="https://github.com/LGYhappy/G9500-LineageOS-17.1/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">v1.0</a></li>
+        </ul>
+        <p>
+          上游源码：<a href="https://github.com/LineageOS/android/tree/lineage-17.1" target="_blank" rel="noopener noreferrer">LineageOS/android</a>（<code>lineage-17.1</code> 分支）、
+          <a href="https://github.com/Samsung-S8-MSM8998-Dev" target="_blank" rel="noopener noreferrer">Samsung-S8-MSM8998-Dev</a> 的
+          <code>android_device_samsung_dreamqltechn</code> 和 <code>android_samsung_kernel_msm8998</code>。
+        </p>
+        <p>
+          刷机有风险，刷之前先备份；因为使用这些源码或成品造成的问题，请自行承担。
+        </p>
+      </div>
+
+      <div class="post-end" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <nav class="post-nav" aria-label="文章导航">
+        <a class="post-nav-link" href="../index.html">
+          <span>← 回到首页</span>
+          <strong>所有文章</strong>
+        </a>
+        <a class="post-nav-link next" href="ep3.html">
+          <span>下一篇 →</span>
+          <strong>澎湃OS 4 用了两周，最大的感受是：终于没什么可聊的了</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> LGY923 · 慢慢写，慢慢改</span>
+      <div class="footer-links">
+        <a href="https://github.com/LGYhappy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://space.bilibili.com/318969844?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

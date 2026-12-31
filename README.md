@@ -29,7 +29,8 @@
 └── posts/                  # 文章页
     ├── ep1.html
     ├── ep2.html
-    └── ep3.html
+    ├── ep3.html
+    └── ep4.html
 ```
 
 ## 本地预览

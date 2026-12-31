@@ -5,8 +5,18 @@
     <link>https://lgyhappy.github.io/lgy/</link>
     <description>关于折腾、技术与日常的认真记录。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0800</lastBuildDate>
     <atom:link href="https://lgyhappy.github.io/lgy/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>折腾国行三星 S8：编译 LineageOS 17.1 并集成 SukiSU-Nova 内核</title>
+      <link>https://lgyhappy.github.io/lgy/posts/ep4.html</link>
+      <guid>https://lgyhappy.github.io/lgy/posts/ep4.html</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0800</pubDate>
+      <category>技术</category>
+      <category>折腾</category>
+      <description>从源码编译 LineageOS 17.1，再用三星开源内核源码集成 SukiSU-Nova v3.0.0。源码和成品都已经放到了 GitHub。</description>
+    </item>
 
     <item>
       <title>澎湃OS 4 用了两周，最大的感受是：终于没什么可聊的了</title>
